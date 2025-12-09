@@ -21,8 +21,26 @@ You can try out a live version [here](https://mermaid.live/).
 
 ## Docker
 
+### Run published image
+
 ```bash
 docker run --publish 8000:80 ghcr.io/mermaid-js/mermaid-live-editor
+```
+
+### To configure renderer URL
+
+When building, Set the Environment variable MERMAID_RENDERER_URL to the rendering service.
+Default is `https://mermaid.ink`
+
+### To configure Kroki Instance URL
+
+When building, Set the Environment variable MERMAID_KROKI_RENDERER_URL to your Kroki instance.
+Default is `https://kroki.io`
+
+### Development
+
+```bash
+docker compose up --build
 ```
 
 Then open http://localhost:8000
@@ -47,6 +65,7 @@ This app is created with Svelte Kit.
 
 ## Release
 
-When a PR is created targeting master, it will be built and deployed as a beta in http://mermaid-js.github.io/mermaid-live-editor/beta
+When a PR is created targeting master, it will be built and deployed by Netlify.
+The URL will be indicated in a Comment in the PR.
 
 Once the PR is merged, it will automatically be released.
